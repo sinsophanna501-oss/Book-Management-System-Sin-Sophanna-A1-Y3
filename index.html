@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Book Management System</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 </head>
 
@@ -18,36 +18,74 @@
     <div class="form_wrap">
         <header>
             <div class="icon"><i class="fa-solid fa-book"></i></div>
-            <h1>Book Management System</h1>
+            <div class="header_text">
+                <h1>Book Management System</h1>
+                <p>Manage your library inventory, add books, and track pricing</p>
+            </div>
         </header>
-        <form id="bookForm">
-            <input type="text" placeholder="Book Title" id="title" required focus>
-            <input type="text" placeholder="Book Author" id="author" required>
-            <input type="number" placeholder="Book Price" id="price" required>
-            <select id="category">
-                <option value="" disabled selected>Select category</option>
-                <option value="Fiction">Fiction</option>
-                <option value="Science">Science</option>
-                <option value="History">History</option>
-                <option value="Other">Other</option>
-            </select>
-            <button id="btnSubmit">Add Book</button>
-        </form>
-        <table>
-            <thead> 
-                <tr>
-                    <th>№</th>
-                    <th>Ttile</th>
-                    <th>Author</th>
-                    <th>Price ($) </th>
-                    <th>Category</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="table_body">
 
-            </tbody>
-        </table>
+        <section class="card">
+            <form id="bookForm">
+                <div class="field">
+                    <label for="title">Book Title</label>
+                    <div class="input_box">
+                        <i class="fa-solid fa-book-open"></i>
+                        <input type="text" placeholder="e.g. The Great Gatsby" id="title" required autofocus>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="author">Book Author</label>
+                    <div class="input_box">
+                        <i class="fa-solid fa-user-pen"></i>
+                        <input type="text" placeholder="e.g. F. Scott Fitzgerald" id="author" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="price">Price ($)</label>
+                    <div class="input_box">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <input type="number" placeholder="Enter price" id="price" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="category">Category</label>
+                    <div class="input_box">
+                        <i class="fa-solid fa-tag"></i>
+                        <select id="category">
+                            <option value="" disabled selected>Select category...</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="btnSubmit"><i class="fa-solid fa-plus"></i> Add Book</button>
+            </form>
+        </section>
+
+        <h2 class="section_title">Book Inventory</h2>
+        <div class="table_wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Price ($)</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="table_body">
+
+                </tbody>
+            </table>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>
